@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Navidad Contigo ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #380914, #791d38, #bd526d);
+    color: white;
+    overflow-x: hidden;
+}
+
+.encabezado {
+    text-align: center;
+    padding: 45px 15px 25px;
+    position: relative;
+    z-index: 2;
+}
+
+.encabezado h1 {
+    font-size: clamp(30px, 6vw, 55px);
+    color: #ffe4ec;
+    text-shadow: 0 0 15px #ff9bb8;
+    margin-bottom: 15px;
+}
+
+.encabezado p {
+    font-size: 18px;
+    color: #ffe0e9;
+    line-height: 1.7;
+}
+
+.decoracion {
+    font-size: 30px;
+    margin: 15px;
+}
+
+.contenedor {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.calendario {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+}
+
+.dia {
+    min-height: 115px;
+    border: 2px solid #ffc1d2;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #a72f52, #64152e);
+    color: white;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 5px 15px #23040d80;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.dia:hover {
+    transform: translateY(-7px) scale(1.04);
+    background: linear-gradient(145deg, #e45c82, #a72f52);
+    box-shadow: 0 0 20px #ffabc5;
+}
+
+.dia .numero {
+    font-size: 38px;
+    font-weight: bold;
+}
+
+.dia .texto {
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.dia .corazon {
+    font-size: 20px;
+    margin-top: 5px;
+}
+
+.dia.especial {
+    background: linear-gradient(145deg, #d69b35, #9b4c13);
+    border-color: #ffe6a3;
+}
+
+.dia.especial:hover {
+    background: linear-gradient(145deg, #f3c45e, #bd6c22);
+}
+
+.dia:disabled {
+    cursor: not-allowed;
+    opacity: .7;
+    filter: grayscale(.35);
+}
+
+.dia:disabled:hover {
+    transform: none;
+    box-shadow: 0 5px 15px #23040d80;
+}
+
+/* VENTANA DEL POEMA */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #16040bd9;
+    z-index: 10;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-contenido {
+    background: linear-gradient(145deg, #fff0f4, #ffdce7);
+    color: #701b38;
+    width: 100%;
+    max-width: 750px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 25px;
+    padding: 35px 25px;
+    position: relative;
+    box-shadow: 0 0 35px #ff9fbd;
+    animation: aparecer .4s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.cerrar {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    background: #a72f52;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.modal h2 {
+    text-align: center;
+    font-size: 30px;
+    margin: 15px 0 25px;
+    color: #a72f52;
+}
+
+.poema {
+    white-space: pre-line;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.9;
+    padding: 10px;
+}
+
+.firma {
+    text-align: center;
+    font-size: 20px;
+    font-style: italic;
+    margin-top: 25px;
+    color: #a72f52;
+}
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.galeria img {
+    width: 100%;
+    height: auto;
+    max-height: 380px;
+    object-fit: contain;
+    border-radius: 15px;
+    border: 3px solid #e99bb2;
+    box-shadow: 0 5px 15px #8b315455;
+}
+
+.pie {
+    text-align: center;
+    padding: 40px 15px;
+    color: #ffe0e9;
+    font-size: 17px;
+    position: relative;
+    z-index: 2;
+}
+
+.nieve {
+    position: fixed;
+    top: -10px;
+    color: white;
+    pointer-events: none;
+    z-index: 1;
+    animation: caer linear forwards;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh);
+        opacity: .2;
+    }
+}
+
+@media (max-width: 750px) {
+    .calendario {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+
+    .dia {
+        min-height: 95px;
+    }
+
+    .dia .numero {
+        font-size: 30px;
+    }
+
+    .modal-contenido {
+        padding: 35px 15px;
+    }
+
+    .poema {
+        font-size: 16px;
+    }
+
+    .galeria img {
+        max-height: 300px;
+    }
+}
+
+@media (max-width: 430px) {
+    .calendario {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="encabezado">
+    <div class="decoracion">🎄 ❤️ ❄️ ❤️ 🎄</div>
+    <h1>Mi Navidad Contigo</h1>
+    <p>
+        31 días, 31 pequeñas sorpresas y un montón de razones<br>
+        para recordarte lo muchísimo que te amo.
+    </p>
+    <div class="decoracion">✨ Cada día tiene algo especial para ti ✨</div>
+</header>
+
+<main class="contenedor">
+    <div class="calendario" id="calendario"></div>
+</main>
+
+<footer class="pie">
+    Hecho con todo mi amor, solamente para ti. ❤️
+    <br><br>
+    Mi regalo favorito de esta Navidad eres tú. 🎁
+</footer>
+
+<div class="modal" id="modal">
+    <div class="modal-contenido">
+        <button class="cerrar" onclick="cerrarVentana()">×</button>
+        <h2 id="titulo"></h2>
+        <div class="poema" id="mensaje"></div>
+        <div id="fotos"></div>
+        <div class="firma">Con todo mi amor, para ti. ❤️</div>
+    </div>
+</div>
+
+<script>
+
+// TODOS LOS DÍAS ESTÁN DESBLOQUEADOS PARA PRUEBAS.
+
+const poemas = [
+
+`Amor, no sabes lo bonito que es tenerte en mi vida
+lo bonito que es poder compartir contigo cada día,
+cada momento junto a ti es un regalo que no tiene precio,
+cada risa tuya es un tesoro que guardo en mi corazón,
+cada abrazo tuyo es un refugio que me hace sentir completo, 
+cada beso tuyo es un instante de felicidad que no quiero que termine.
+
+siempre que pienso en ti, mi corazón se llena de alegría,
+mis lágrimas de felicidad caen al recordar todos los momentos que hemos compartido,
+mi corazón palpita con fuerza al pensar en nuestro futuro juntos,
+amor mio eres mi sueño y mi dulce futuro, mi compañera de vida y mi amor eternos.
+
+Llegaste a convertir momentos normales en recuerdos que quisiera repetir una y otra vez.
+Tu sonrisa tiene esa magia tan tuya de hacer que hasta el día más complicado
+termine teniendo algo bonito.
+
+No necesito una Navidad perfecta, ni regalos costosos, ni grandes celebraciones.
+Si puedo tenerte cerca, escucharte reír y saber que seguimos compartiendo momentos,
+entonces ya tengo uno de los regalos más hermosos que la vida pudo darme.
+
+Hoy quiero recordarte algo mi amor:
+eres una niña muy especial para mi, eres magnifica y asombrosa mi amor, me haces muy feliz 
+cada dia a tu lado, cada dia juntos son los mejores de mi vida, TE AMOOOOOO MUCHISIMO MI AMOR. ❤️
+
+Y quiero decírtelo una vez más, amor: TE AMO. Te amo por la manera en que haces especial hasta el día más sencillo, por tus ocurrencias, por tu forma de hablar y por cada pequeño detalle que te hace ser tú. Me encanta tenerte en mis pensamientos y encontrar motivos para sonreír cuando recuerdo tu carita. Mi vida, no quiero que pienses que estas palabras son solamente por Navidad; quiero demostrártelo todos los días, con paciencia, cariño, respeto y muchos abrazos. Si pudiera elegir de nuevo, volvería a elegirte a ti, porque mi corazón se siente feliz cuando camina a tu lado.`,
+
+`Si pudiera envolver todos mis sentimientos
+y colocarlos debajo de un árbol de Navidad,
+necesitaría millones de regalos,
+porque ni todas las cajas del mundo
+serían suficientes para guardar lo que siento por ti.
+
+Te regalaría cada pensamiento bonito que lleva tu nombre,
+cada sonrisa que nace al recordarte,
+cada suspiro cuando te extraño
+y cada deseo que le pido al cielo para verte feliz.
+
+También te regalaría todos esos abrazos
+que quisiera darte cuando estés cansada,
+cuando tengas un día difícil
+o cuando simplemente necesites recordar
+que hay alguien que te ama con todo su corazón.
+
+Quizá no siempre encuentre las palabras perfectas
+para explicarte cuánto significas para mí,
+pero quiero que nunca olvides que mi amor es sincero,
+que entre tantas personas te sigo eligiendo a ti
+y que mi mayor deseo es seguir compartiendo mi vida contigo.
+
+Y si esta Navidad pudiera pedir un solo deseo,
+no pediría ningún regalo para mí,
+solamente le pediría a la vida
+que te cuide, te llene de felicidad
+y me permita seguir siendo parte de tus sonrisas.
+
+Porque tú, mi amor, eres ese regalo
+que no necesito encontrar debajo del árbol,
+porque tengo la fortuna de llevarte
+siempre dentro de mi corazón. ❤️
+
+Mi amor, ojalá pudiera abrazarte ahora mismo y quedarme un ratito ahí, sin preocuparme por nada más. Quisiera llenar tus días de besitos, hacerte reír cuando estés seria y recordarte lo valiosa que eres cuando tengas dudas. TE AMO muchísimo, más de lo que a veces consigo explicar con palabras. Me importan tus sueños, tus alegrías, tus preocupaciones y hasta esas pequeñas cosas que quizá tú crees que nadie nota. Yo quiero escucharte, acompañarte y celebrar cada logro contigo. Eres mi niña preciosa, mi alegría y una de las razones más bonitas por las que sonrío.`,
+
+`Hay algo en tus ojitos que jamás podré explicar.
+Podría perderme en ellos durante horas
+y aun así nunca me cansaría de contemplarlos,
+porque cada vez que los miro
+encuentro una razón más para enamorarme.
+
+Tienen una luz tan especial
+que ni el cielo lleno de estrellas podría igualar.
+Es como si llevaran un pedacito de universo,
+uno en el que podría perderme mil veces
+y en el que siempre encontraría mi lugar favorito.
+
+A veces pienso que la luna debe sentir celos de tu mirada,
+porque ni su brillo en la noche más hermosa
+podría compararse con la belleza de tus ojitos.
+
+Y si algún día llegas a dudar de lo hermosa que eres,
+quisiera que recordaras que hay alguien
+que encuentra paz con tan solo mirarte,
+que sonríe al recordar tus ojitos
+y que daría lo que fuera por seguir contemplándolos
+en cada amanecer de su vida.
+
+Ese alguien soy yo, mi amor,
+el que se enamora de tu mirada
+y que, si tuviera que elegir un lugar en todo el universo,
+elegiría perderse una y mil veces en tus ojitos. ❤️
+
+Y cuando llegue el momento de cerrar los ojos esta noche, quiero que recuerdes que hay un corazón que te quiere con una ternura enorme. Ese corazón es mío, amor, y late feliz por ti. Te amo en los días llenos de risas y también en los días difíciles; te amo cuando estamos cerquita y cuando la distancia me hace extrañarte. No prometo ser perfecto, pero sí quiero esforzarme por cuidarte, comprenderte y hacerte sentir querida. Gracias por existir, por compartir un pedacito de tu vida conmigo y por hacer que la palabra amor tenga tu nombre en mis pensamientos.`,
+
+`Quisiera que por un instante pudieras verte a través de mis ojos,
+que pudieras contemplarte tal y como yo te veo,
+para que entendieras por qué me pareces tan maravillosa,
+por qué tu sonrisa tiene el poder de iluminar mis días
+y por qué hasta los detalles más pequeños de ti
+se convierten en recuerdos que atesoro en mi corazón.
+
+Si pudieras verte como yo te veo,
+descubrirías que no necesitas cambiar absolutamente nada,
+que no tienes que ser perfecta para ser extraordinaria,
+porque son precisamente tus pequeñas imperfecciones,
+tus ocurrencias, tus palabras, tus gestos
+y esa manera tan bonita de ser tú misma
+lo que hace que me enamore cada día un poquito más.
+
+Me encanta escucharte hablar de cualquier cosa,
+compartir contigo hasta los silencios
+y encontrar felicidad en esos pequeños momentos
+que quizá para ti no significan demasiado,
+pero que para mí se convierten en recuerdos inolvidables.
+
+Y si esta Navidad pudiera pedir un deseo,
+no pediría riquezas ni cosas materiales,
+solamente pediría que nunca olvides lo maravillosa que eres,
+que jamás dudes de lo mucho que vales
+y que siempre encuentres motivos para sonreír.
+
+Porque si tan solo pudieras verte con mis ojos,
+entenderías que, entre tantas cosas hermosas que existen,
+tú tienes un lugar que nadie más podría ocupar.
+
+Y ojalá la vida me permita recordártelo todos los días,
+hasta que nunca más vuelvas a dudar
+de lo increíblemente especial que eres para mí. ❤️
+
+Mi vida, si pudiera pedir algo para nosotros, pediría tiempo: tiempo para seguir conociéndonos, para crear recuerdos, para descubrir nuevos lugares y para tener muchas conversaciones que se alarguen sin darnos cuenta. Quiero seguir aprendiendo qué te hace feliz, qué te preocupa y qué puedo hacer para sacarte una sonrisa. TE AMO, amor hermoso, y no quiero que se te olvide ni por un segundo. Eres importante para mí de una forma que no cabe en un mensaje. Ojalá cada abrazo mío te recuerde que tienes a alguien que te elige con cariño y que desea verte brillar.`,
+
+`Hoy quiero agradecerle a la vida por haber cruzado nuestros caminos, por permitir que, entre millones de personas, nuestros destinos encontraran la manera de coincidir.
+
+Entre tantas historias, tantos rostros y tantos caminos diferentes, tuve la fortuna de encontrarte a ti. Y aunque quizá al principio no imaginábamos todo lo que estaba por venir, poco a poco te fuiste convirtiendo en una de las personas más especiales de mi vida.
+
+Me encanta recordar cada momento que hemos compartido, nuestras conversaciones interminables, las risas que aparecen de la nada, las miradas que dicen más que mil palabras y esos pequeños instantes que, sin darnos cuenta, se convierten en recuerdos que quisiera guardar para siempre.
+
+A veces me pongo a pensar en lo curioso que es el destino, en cómo dos personas que antes no formaban parte de la vida del otro pueden llegar a significar tanto. Y entonces entiendo que conocerte ha sido uno de esos regalos que jamás quisiera dar por sentado.
+
+No sé qué sorpresas nos esperan mañana ni cuántas páginas nos quedan por escribir, pero hay algo que tengo muy claro: quiero seguir compartiendo contigo mis días, mis sueños, mis alegrías y hasta los momentos difíciles. Quiero seguir conociéndote, enamorándome de tus pequeños detalles y construyendo una historia de la que ambos podamos sentirnos orgullosos.
+
+Gracias por llegar a mi vida, por ser exactamente quien eres y por permitirme conocer ese mundo tan bonito que llevas dentro.
+
+Porque entre tantas casualidades que pudieron suceder, encontrarte fue mi favorita. Y si la vida me diera la oportunidad de volver a coincidir contigo, volvería a elegir el camino que me llevara hasta ti. ❤️
+
+A veces me quedo pensando en lo afortunado que soy por poder llamarte mi amor. No sabes cuántas veces una memoria tuya aparece de repente y me cambia el ánimo. Puede ser tu risa, una mirada, una palabra o cualquier instante pequeñito que para mí se vuelve enorme. Quiero guardar muchos más recuerdos así contigo, mi niña bonita. TE AMO con todo mi corazón, y deseo que nunca te falten motivos para sentirte orgullosa de ti misma. Cuando necesites apoyo, aquí quiero estar; cuando tengas una buena noticia, quiero ser de los primeros en celebrarla contigo.`,
+
+`Si pudiera pedirle un deseo a la Navidad,
+no pediría riquezas, regalos ni cosas imposibles.
+Pediría algo mucho más valioso: tiempo.
+
+Tiempo para seguir descubriendo cada parte de ti,
+para enamorarme de esos pequeños detalles
+que te hacen ser la niña tan maravillosa que eres,
+para escuchar tus historias, compartir tus risas
+y conocer cada día un poquito más de tu corazón.
+
+Pediría tiempo para abrazarte sin prisas,
+para llenar tus días de sonrisas,
+para tomarte de la mano cuando lo necesites
+y recordarte que, incluso en los días más difíciles,
+no tienes que enfrentarlo todo tú solita.
+
+Quisiera tener miles de oportunidades
+para demostrarte cuánto significas para mí,
+para hacerte sentir amada, querida y especial,
+porque aunque te diga mil veces que te amo,
+siento que ninguna palabra alcanza
+para expresar todo lo que mi corazón guarda por ti.
+
+Y si la Navidad pudiera concederme un último deseo,
+sería que la vida nos regalara muchísimos años juntos,
+muchas Navidades abrazados,
+muchos sueños por cumplir
+y una infinidad de recuerdos que algún día
+podamos mirar con una sonrisa.
+
+Porque no quiero solamente una Navidad contigo,
+quiero la dicha de seguir eligiéndote
+en todas las Navidades que la vida nos permita compartir.
+
+Ese sería mi deseo más bonito:
+que el tiempo pase, que los años lleguen,
+pero que nunca nos falten motivos para seguir amándonos. ❤️
+
+Amor mío, no hay regalo que pueda explicar por completo lo que significas para mí. Por eso prefiero darte algo que sí puedo ofrecerte cada día: mi cariño sincero, mi atención y las ganas de construir momentos bonitos a tu lado. Quiero cuidarte sin apagar tu libertad, acompañarte sin detener tus sueños y amarte respetando siempre la persona maravillosa que eres. TE AMO, mi vida. Gracias por cada instante compartido, por cada sonrisa y por hacerme sentir que incluso las cosas más simples pueden convertirse en algo inolvidable cuando estoy contigo.`,
+
+`Hay abrazos que se sienten como hogar,
+y aunque no siempre pueda tenerte entre mis brazos,
+me gusta imaginar ese momento
+en el que puedo acercarme a ti
+y olvidarme por un ratito de todo lo demás.
+
+Quisiera abrazarte cuando tengas frío,
+cuando estés triste,
+cuando estés feliz
+o simplemente porque sí.
+
+Quisiera que en mis brazos
+encontraras tranquilidad,
+que sintieras que eres querida
+y que no necesitas fingir estar bien
+cuando algo te preocupa.
+
+Porque querer a alguien también significa
+estar presente en los días complicados,
+escuchar sin juzgar
+y acompañar incluso cuando no hay palabras.
+
+Ojalá pudiera enviarte un abrazo enorme
+a través de esta pequeña ventana.
+Por ahora te dejo estas palabras
+y la promesa de que mis abrazos
+siempre tendrán un lugar para ti. ❤️
+
+También quisiera que supieras que no tienes que esperar a estar triste para acercarte a mí. Puedes buscarme cuando tengas una noticia bonita, cuando quieras contarme algo sin importancia o cuando simplemente quieras compartir un ratito. Me gustaría que nuestros abrazos fueran un lugar donde puedas sentirte libre de ser tú, sin preocupaciones y sin tener que aparentar nada. Si alguna vez el día pesa demasiado, quiero escucharte con calma; y si el día te sonríe, quiero celebrar contigo. Porque cada versión de ti merece cariño, y yo quiero seguir encontrando maneras de hacértelo sentir.
+
+Quisiera que pudieras guardar estas palabras para leerlas cuando me extrañes o cuando necesites un poquito de cariño. Recuerda, mi amor, que eres preciosa, valiosa y capaz de lograr muchísimas cosas. Yo creo en ti y deseo verte cumplir cada uno de tus sueños. TE AMO por quien eres, no por ser perfecta, sino por ser esa niña única que tiene una manera tan bonita de quedarse en mi corazón. Si pudiera darte un beso en la frente ahora, lo haría despacito, y después te diría que aquí tienes a alguien que te quiere muchísimo.`,
+
+`Me encanta imaginar un futuro
+en el que sigamos acumulando recuerdos.
+
+Un futuro con fotografías espontáneas,
+con bromas que solamente nosotros entendamos,
+con paseos que se conviertan en aventuras
+y con tardes tranquilas
+en las que no necesitemos hacer demasiado.
+
+Me imagino celebrando tus logros,
+apoyándote en tus sueños
+y recordándote lo orgulloso que estoy de ti.
+
+No quiero prometerte una vida perfecta,
+porque sé que habrá días difíciles,
+pero sí quiero esforzarme
+por construir algo bonito y sincero.
+
+Quiero que podamos hablar,
+aprender, comprendernos
+y encontrar juntos la manera de mejorar.
+
+Porque para mí el amor
+no solamente se dice:
+también se demuestra,
+se cuida y se construye día con día. ❤️
+
+Me ilusiona pensar en todas las primeras veces que todavía podríamos vivir: conocer un lugar nuevo, probar algo diferente, tomar fotografías sin planearlas o descubrir una canción que después se convierta en nuestra favorita. También imagino los días sencillos, esos en los que quizá no ocurra nada extraordinario, pero terminemos agradeciendo haber estado juntos. No quiero apresurar el futuro ni exigirle que sea perfecto. Prefiero disfrutar cada paso, cuidar lo que tenemos y construir con paciencia algo que nos haga sentir tranquilos y felices. Si el camino nos regala muchos capítulos, quiero recibirlos con el corazón dispuesto a seguir conociéndote.
+
+Mi amor, quiero que lo nuestro esté lleno de detalles sinceros: mensajes inesperados, abrazos largos, risas por cualquier tontería y palabras bonitas dichas de corazón. Quiero que podamos hablar de todo, escucharnos y encontrar siempre una manera de cuidarnos. No necesito que cada día sea perfecto; me basta con que podamos seguir eligiéndonos con honestidad y ternura. TE AMO, mi niña hermosa. Gracias por hacer espacio para mí en tu vida. Yo también quiero hacerte un espacio seguro en la mía, donde puedas ser tú misma y sentirte querida tal como eres.`,
+
+`Tu sonrisa es una de mis cosas favoritas.
+No importa si es una sonrisa pequeña,
+una carcajada inesperada
+o esa expresión que haces
+cuando algo te da muchísima risa.
+
+Hay algo en ella que me contagia felicidad,
+como si por un instante
+todo estuviera exactamente en su lugar.
+
+Ojalá nunca te falten motivos para sonreír.
+Ojalá la vida te regale oportunidades,
+personas bonitas y momentos inolvidables.
+
+Y cuando tengas un día complicado,
+espero poder recordarte
+que eres capaz de superar muchas cosas
+y que mereces recibir tanto amor
+como el que entregas.
+
+Si pudiera guardar una sola imagen
+para contemplarla en los días grises,
+sería una fotografía de tu sonrisa.
+
+Porque verte feliz
+es una de las cosas que más me alegran. ❤️
+
+Me gustaría ser una de las razones por las que sonrías, pero también quiero que tengas muchísimos motivos propios para hacerlo. Que nunca dejes de disfrutar tus gustos, tus amistades, tus metas y esas pequeñas cosas que te hacen sentir viva. Cuando te rías, ojalá sea con esa libertad tan bonita que tienes; cuando algo te salga bien, celebra todo lo que te esforzaste para conseguirlo. Y cuando no salga como esperabas, recuerda que un mal momento no define tu historia. Yo quiero acompañarte, animarte y recordarte que tu felicidad importa muchísimo.
+
+Si alguna vez no encuentro las palabras exactas, mira mis acciones y recuerda lo que hoy te escribo: te amo, amor. Quiero demostrarte ese cariño en los detalles, preguntarte cómo estuvo tu día, escuchar tus historias aunque sean larguísimas y estar presente cuando necesites compañía. Me encanta imaginar todos los recuerdos que todavía nos esperan. Mi vida, eres alguien muy especial para mí y deseo que la felicidad te acompañe siempre. Ojalá pueda seguir siendo parte de muchas de tus sonrisas y que nunca te falten abrazos que te hagan sentir en casa.`,
+
+`A veces quisiera detener el tiempo
+en esos momentos en los que hablamos
+y siento que el mundo se vuelve pequeñito.
+
+No porque quiera que todo se quede igual,
+sino porque hay instantes
+que son tan bonitos
+que uno quisiera disfrutarlos un poquito más.
+
+Me gusta escucharte,
+conocer lo que piensas,
+saber qué cosas te emocionan
+y descubrir cuáles son tus sueños.
+
+Me gusta que seas parte de mis días,
+que aparezcas en mis pensamientos
+cuando menos lo espero
+y que una simple notificación tuya
+pueda provocarme una sonrisa.
+
+No sé cómo explicarlo de otra manera:
+me haces feliz con pequeños detalles
+que quizá para ti parecen normales,
+pero que para mí significan muchísimo.
+
+Gracias por regalarme esos momentos. ❤️
+
+Si pudiera guardar esos instantes en un frasquito, lo llenaría con nuestras conversaciones, tus ocurrencias, las veces que me haces reír y cada detalle que quizá pasa desapercibido para los demás. Lo abriría en los días ocupados para recordar que la felicidad también vive en cosas pequeñas. No quiero vivir solamente esperando ocasiones especiales; quiero aprender a disfrutar lo cotidiano contigo. Un saludo, una llamada, una mirada o un mensaje pueden convertirse en algo enorme cuando vienen de alguien a quien queremos. Tú has logrado que muchos momentos sencillos tengan un brillo distinto.
+
+Te amo, mi amor, y me gusta pensar que todavía nos quedan muchísimas cosas bonitas por vivir. Quiero conocer más de tus gustos, aprender tus canciones favoritas, descubrir qué lugares te hacen feliz y compartir contigo hasta los momentos más tranquilos. No quiero dar por sentado tenerte; quiero agradecer cada conversación y cada oportunidad de estar cerca de ti. Eres una personita increíble y mereces un amor que te trate con dulzura. Yo quiero poner de mi parte para que siempre puedas sentir respeto, confianza y muchísimo cariño cuando estés conmigo.`,
+
+`Quiero que sepas que admiro muchas cosas de ti.
+Admiro tu manera de seguir adelante,
+incluso cuando las cosas no salen
+como esperabas.
+
+Admiro tus esfuerzos,
+tus ganas de cumplir tus metas
+y esa parte de ti que sigue intentando
+aunque a veces estés cansada.
+
+Nunca pienses que tus pequeños avances
+no tienen importancia.
+Cada paso cuenta,
+cada intento vale
+y cada sueño merece una oportunidad.
+
+Si algún día sientes que no puedes,
+recuerda que no tienes que demostrarle
+nada a todo el mundo.
+
+Eres valiosa por quien eres,
+no solamente por lo que consigues.
+
+Yo quiero verte crecer,
+verte cumplir tus sueños
+y celebrar contigo cada victoria,
+por pequeña o grande que sea.
+
+Siempre voy a desearte cosas bonitas. ❤️
+
+Admiro también las partes de ti que quizá tú no reconoces: la forma en que intentas resolver las cosas, la sensibilidad con la que sientes y la valentía que necesitas para continuar cuando algo te preocupa. No tienes que compararte con nadie ni llevar el ritmo de otras personas. Tus pasos tienen su propio valor y tus tiempos merecen respeto. Ojalá nunca olvides celebrar lo que consigues, incluso cuando parezca pequeño. Yo quiero verte alcanzar aquello que te ilusiona, pero sobre todo quiero verte disfrutar el camino y sentirte orgullosa de la persona en la que te estás convirtiendo.
+
+Mi niña, quisiera que cada vez que leas esto se te dibuje una sonrisa. Imagínate que te estoy dando un abrazo enorme y diciéndote al oído cuánto te amo. Eres una parte muy bonita de mis pensamientos y me haces ilusión de una manera que no sé explicar. Quiero acompañarte en tus metas, animarte cuando algo parezca difícil y recordarte que puedes con mucho más de lo que imaginas. Gracias, amor, por ser tú y por compartir conmigo momentos que guardo como tesoros. TE AMO hoy, mañana y en cada día que tenga la fortuna de compartir contigo.`,
+
+`Si la Navidad tuviera un sonido,
+para mí sería el de tu risa.
+
+Si tuviera un color,
+sería el brillo de tus ojos.
+
+Si tuviera una luz,
+sería esa que aparece en tu rostro
+cuando estás verdaderamente feliz.
+
+Y si tuviera un regalo,
+sería la oportunidad de compartirla contigo.
+
+Porque las fechas especiales
+se vuelven todavía más bonitas
+cuando tienes a alguien
+con quien compartirlas.
+
+Me gustaría llenar nuestros días
+de pequeños detalles,
+de palabras bonitas,
+de fotografías y de recuerdos.
+
+No necesito que cada momento
+sea extraordinario:
+me basta con que sea nuestro.
+
+Que esta Navidad sea una más
+de las muchas ocasiones
+en las que pueda recordarte
+lo muchísimo que te quiero. ❤️
+
+Y si alguna vez la vida se siente silenciosa o pesada, quisiera que una canción bonita te recordara que todavía hay motivos para ilusionarse. Me encantaría descubrir contigo melodías nuevas, dedicarte canciones y encontrar letras que expresen un poquito de lo que a veces no sabemos decir. Tal vez algún día escuchemos una canción y, sin importar dónde estemos, nos acordemos de un momento especial. Para mí, la música tiene esa magia de guardar recuerdos; y si una melodía llega a llevar tu nombre en mi corazón, seguramente será una de mis favoritas.
+
+No quiero que estas palabras se queden solamente en una pantalla, amor; quisiera convertirlas en abrazos, besitos y momentos que puedas sentir de verdad. Quiero que sepas que me importas muchísimo y que tu felicidad también me importa. Si tienes un día pesado, deseo poder escucharte; si estás feliz, quiero celebrar contigo; y si necesitas silencio, puedo acompañarte sin pedirte explicaciones. TE AMO, mi vida, y me siento agradecido por cada oportunidad de conocerte un poquito más. Eres mi niña preciosa y siempre voy a desear cosas hermosas para ti.`,
+
+`No quiero que pienses
+que tienes que ser fuerte todo el tiempo.
+
+También puedes cansarte,
+tener miedo, equivocarte
+o simplemente necesitar descansar.
+
+No tienes que esconder tus sentimientos
+para parecer invencible.
+
+Me gustaría que conmigo
+pudieras sentirte en confianza,
+hablar de lo que te preocupa
+y compartir también aquello
+que te hace feliz.
+
+Quiero aprender a escucharte mejor,
+a comprender tus silencios
+y a cuidar mis palabras.
+
+Sé que una relación bonita
+se construye con paciencia,
+respeto, comunicación y cariño.
+
+Y si algo deseo para nosotros,
+es que nunca dejemos de aprender
+a querernos de una manera más bonita.
+
+Mereces amor del bueno,
+de ese que también sabe escuchar. ❤️
+
+También quiero que sepas que puedes contarme cuando algo te duela o te haga sentir insegura. No voy a esperar que tengas siempre una respuesta ni que escondas lo que sientes. Quiero aprender a escucharte sin interrumpir, a preguntarte qué necesitas y a respetar si en algún momento prefieres un poco de espacio. Me importa que te sientas cómoda siendo sincera conmigo. Las relaciones se hacen más fuertes cuando existe confianza para hablar con cariño, incluso de las cosas difíciles. Mi intención es que nunca tengas que sentirte sola por no saber cómo explicar lo que pasa dentro de ti.
+
+Amor, hay tantas formas de decir te amo que quisiera inventar una nueva solamente para ti. Podría decírtelo con flores, con canciones, con cartas o con miles de besitos, pero ninguna sería suficiente para expresar todo lo que siento. Así que te lo diré de la manera más sencilla y sincera: TE AMO. Me encantas, me importas y me hace feliz compartir contigo. Quiero seguir construyendo una historia bonita, sin prisas, cuidando los detalles y aprendiendo juntos. Nunca dudes de lo especial que eres ni de lo mucho que mereces ser querida.`,
+
+`Hoy te dedico estas palabras
+porque hay cosas que no quiero
+dejar solamente dentro de mi corazón.
+
+Me gustas más de lo que imaginas,
+me encanta tu manera de ser
+y me parece increíble
+que una persona pueda provocar
+tantas emociones bonitas.
+
+A veces me sorprendo sonriendo
+por recordar algo que dijiste,
+por imaginar tu expresión
+o por pensar en el próximo momento
+en el que podamos estar juntos.
+
+No sé cuántas veces tendré
+que repetirte que eres hermosa,
+pero si hace falta decirlo todos los días,
+lo haré con muchísimo gusto.
+
+Quiero que tengas presente
+que eres alguien muy especial,
+alguien a quien deseo cuidar,
+respetar y hacer feliz.
+
+Nunca dudes de lo mucho que te quiero. ❤️
+
+Si pudiera sentarme frente a ti y leer cada una de estas líneas, seguramente me pondría nervioso y terminaría sonriendo. Hay sentimientos que salen más fácil cuando los escribo, porque puedo detenerme a buscar las palabras que mereces. Quiero que esta carta imaginaria te recuerde que no eres una persona más en mis días. Tienes un espacio muy bonito en mis pensamientos y en mis planes. Me emociona conocerte cada vez más, descubrir tus nuevas ideas y acompañarte mientras cambias, creces y cumples sueños. No quiero dejar de demostrarte que eres alguien a quien valoro de verdad.
+
+Cuando pienso en el futuro, amor, me gusta imaginar muchas pequeñas escenas contigo: caminar tomados de la mano, compartir algo rico, reírnos de una tontería y contarnos cómo nos fue durante el día. Son cosas sencillas, pero contigo tendrían un significado enorme. TE AMO, mi vida, y quiero seguir sumando recuerdos que nos hagan sonreír al volver la mirada atrás. Deseo que siempre tengas motivos para sentirte orgullosa de ti, porque tienes muchísimo valor. Gracias por ser esa personita que vuelve más dulces mis pensamientos y más bonitos mis días.`,
+
+`Me gustaría regalarte una estrella,
+pero creo que el cielo
+no tiene ninguna que se compare contigo.
+
+Te regalaría la luna,
+aunque sé que tampoco alcanzaría
+para representar todo lo que siento.
+
+Así que he decidido regalarte algo
+que sí puedo ofrecerte:
+mis palabras, mis detalles,
+mi tiempo y mis ganas
+de seguir compartiendo contigo.
+
+Quiero regalarte momentos tranquilos,
+risas inesperadas,
+conversaciones bonitas
+y recuerdos que podamos mirar
+cuando pasen los años.
+
+Quiero que sepas que no hace falta
+una fecha especial para demostrar cariño,
+porque cualquier día es bueno
+para recordarte lo importante que eres.
+
+Hoy, mañana y cuando menos lo esperes,
+seguiré encontrando motivos
+para decirte que te quiero. ❤️
+
+Y aunque no pueda entregarte una estrella del cielo, sí puedo desear que tus noches estén llenas de calma y que tus mañanas comiencen con esperanza. Ojalá encuentres luz incluso cuando tengas dudas, y que nunca te falte la fuerza para perseguir aquello que te hace ilusión. Si alguna vez sientes que tus sueños están lejos, recuerda que no tienes que alcanzarlos todos de una sola vez. Puedes avanzar poquito a poquito, descansar cuando lo necesites y volver a intentarlo. Yo estaré feliz de escuchar tus planes, celebrar tus avances y recordarte lo capaz que eres.
+
+Mi amor precioso, si pudiera poner en tus manos todo el cariño que siento, necesitaría un universo entero para contenerlo. Quiero que nunca te falten palabras que te animen, abrazos que te den calma y alguien que celebre tus logros de corazón. Me encanta que seas tú, con tus gestos, tus ideas, tus ocurrencias y esa forma tan particular de iluminar mis días. TE AMO muchísimo. No olvides que para mí no eres una persona cualquiera: eres alguien a quien quiero cuidar, respetar y seguir conociendo cada día un poquito más.`,
+
+`Hay personas que llegan a nuestra vida
+y dejan una huella difícil de explicar.
+
+Tú has dejado muchísimas pequeñas huellas:
+en mis pensamientos,
+en mis canciones,
+en mis sonrisas
+y hasta en la forma en que imagino
+los días que todavía no llegan.
+
+Me gusta que existas,
+que tengas tus propias ideas,
+tus gustos, tus sueños
+y esa personalidad que te hace única.
+
+No quiero que cambies
+para encajar en lo que alguien espera.
+Quiero que sigas siendo tú,
+con tus virtudes, tus ocurrencias
+y todas esas pequeñas cosas
+que te hacen tan especial.
+
+Si pudiera pedirle algo al universo,
+sería que siempre tengas motivos
+para sentirte orgullosa de ti misma.
+
+Porque yo encuentro muchísimas razones
+para admirarte y quererte. ❤️
+
+Me gustaría que, con el tiempo, podamos mirar atrás y reconocer cuánto hemos aprendido. Que recordemos no solamente los días fáciles, sino también las veces que supimos conversar, pedir perdón, comprendernos y encontrar una mejor manera de tratarnos. Nadie llega a una relación sabiendo hacerlo todo; lo importante es tener voluntad de cuidar al otro y también cuidarse uno mismo. Quiero que nuestra historia tenga respeto, confianza y ternura. Que podamos ser compañeros sin dejar de ser cada uno una persona completa, con sueños propios y con ganas de compartirlos.
+
+Quiero seguir enamorándome de tus detalles, amor. De cómo cuentas algo que te emociona, de tus gestos cuando te concentras, de tus risas inesperadas y de esa manera tuya de hacer que te extrañe incluso después de despedirnos. TE AMO, mi niña, y me gustaría que nunca sintieras que tienes que cambiar para merecer cariño. Eres suficiente tal como eres. Deseo caminar a tu lado, apoyarte en tus decisiones y recordarte que tus sueños también merecen todo el esfuerzo del mundo. Gracias por dejarme compartir contigo esta historia tan bonita.`,
+
+`Quisiera que estas palabras
+pudieran convertirse en un abrazo
+y llegar hasta donde estés.
+
+Que pudieran rodearte suavemente
+y recordarte que eres importante,
+que mereces cosas bonitas
+y que hay alguien pensando en ti
+con muchísimo cariño.
+
+Si hoy estás feliz,
+deseo que esa felicidad dure mucho.
+
+Si hoy estás cansada,
+deseo que puedas descansar.
+
+Y si algo te preocupa,
+deseo que encuentres la tranquilidad
+que necesitas para resolverlo.
+
+No puedo controlar todos los días
+que la vida nos presenta,
+pero sí puedo elegir
+tratarte con cariño y respeto.
+
+Espero que nunca te falten
+palabras que te animen,
+abrazos que te reconforten
+y personas que te quieran sinceramente.
+
+Te mando un abrazo enorme. ❤️
+
+No quisiera que estas palabras fueran solamente algo bonito que lees una vez y después olvidas. Me gustaría que pudieras volver a ellas cuando necesites un recordatorio de lo importante que eres. Que te acompañen en una mañana apresurada, en una tarde aburrida o en una noche en la que te cueste dormir. Ojalá te hagan sonreír y te ayuden a mirar con cariño todo lo que eres. Hay muchas cosas que admiro de ti y seguramente todavía me faltan muchísimas por descubrir. Mi cariño no se limita a un solo detalle: abraza todo lo que te hace ser tú.
+
+Si pudiera pedirle un deseo a cada estrella, pediría que la vida te trate bonito, que tengas salud, tranquilidad y muchísimas razones para sonreír. También pediría poder acompañarte en muchos de esos momentos, tomarte de la mano y recordarte que te amo. Mi vida, quiero verte crecer, cumplir tus metas y descubrir todo lo increíble que eres capaz de hacer. Nunca minimices tu luz. Para mí eres una niña maravillosa y me siento feliz de poder decirte cuánto te quiero. Ojalá recibas multiplicado todo el amor y la ternura que mereces.`,
+
+`Me gusta pensar que cada recuerdo
+es como una pequeña luz
+que podemos guardar en el corazón.
+
+Algunos recuerdos nos hacen reír,
+otros nos llenan de nostalgia
+y algunos simplemente nos recuerdan
+lo bonito que fue vivir ese instante.
+
+Quiero seguir creando muchos contigo.
+
+Quiero que tengamos historias
+que algún día podamos contar,
+fotografías que nos hagan sonreír
+y momentos que se queden
+guardados para siempre en nuestra memoria.
+
+No importa si son grandes aventuras
+o pequeños momentos cotidianos.
+
+Lo importante es que podamos mirarnos
+y decir que disfrutamos el camino.
+
+Gracias por formar parte
+de los recuerdos más bonitos
+que estoy construyendo en esta etapa.
+
+Ojalá nos queden muchísimos más. ❤️
+
+Con el paso del tiempo, algunos detalles quizá se vuelvan borrosos, pero espero que nunca se pierda la sensación bonita de haberlos vivido. Quiero que tengamos recuerdos que nos hagan reír hasta que nos duela la panza, anécdotas que contemos una y otra vez y fotografías que nos devuelvan a un instante feliz. También quiero que aprendamos a crear recuerdos sin necesitar una ocasión especial. A veces una tarde cualquiera termina siendo inolvidable simplemente porque la compartimos con alguien importante. Gracias por darle un significado tan bonito a tantos momentos de mi vida.
+
+Hay días en los que quisiera detener el tiempo justo cuando estamos juntos, amor, porque esos instantes se vuelven mis favoritos. Me gusta escucharte, mirarte y descubrir nuevas razones para quererte. TE AMO incluso en las cosas pequeñas: en un saludo, en una conversación sencilla y en el recuerdo de tu sonrisa. Quiero que sigamos creando una relación donde podamos ser sinceros, reír, aprender y apoyarnos. No necesito grandes aventuras para ser feliz contigo; a veces basta con saber de ti y sentir que compartimos un pedacito del mismo día.`,
+
+`Si algún día el mundo parece demasiado ruidoso,
+quisiera que encontraras un lugar tranquilo.
+
+Un lugar donde puedas respirar,
+descansar y recordar
+que no tienes que resolverlo todo hoy.
+
+Me gustaría ser alguien
+con quien puedas compartir tus preocupaciones,
+sin miedo a que tus sentimientos
+sean tomados a la ligera.
+
+Quiero aprender a comprenderte,
+a respetar tus tiempos
+y a no dar por sentado
+ninguno de los detalles que me regalas.
+
+Porque amar también significa cuidar,
+y cuidar significa prestar atención
+a lo que la otra persona necesita.
+
+No prometo saberlo todo,
+pero sí quiero tener la disposición
+de escucharte y aprender.
+
+Tu tranquilidad también me importa,
+y deseo que siempre encuentres
+motivos para sentirte en paz. ❤️
+
+No quiero ser alguien que te diga que todo estará bien sin detenerse a escucharte. Prefiero preguntarte qué pasó, darte tiempo para explicarlo y acompañarte de la manera que realmente necesites. A veces una solución ayuda, otras veces basta con sentirse escuchada y comprendida. Quiero aprender la diferencia y no asumir que siempre sé lo que es mejor. Tu voz importa, tus límites importan y tus emociones merecen respeto. Si puedo ofrecerte un espacio de confianza, quiero hacerlo con paciencia y sinceridad, porque para mí quererte también significa cuidar la forma en que te trato.
+
+Mi amor, nunca olvides que mereces que te hablen bonito, que te escuchen con atención y que respeten tus sentimientos. Yo quiero ofrecerte eso y mucho más, porque te amo y porque me importa cómo te sientes. Quiero aprender a comprenderte mejor, cuidar mis palabras y demostrarte con hechos que eres importante para mí. Eres mi niña hermosa, mi alegría y una personita que llevo con muchísimo cariño en el corazón. Gracias por cada momento, por tu confianza y por permitirme conocerte. Deseo que lo bonito que compartimos siga creciendo con paciencia y amor.`,
+
+`Hay algo muy bonito en saber
+que existes en algún lugar del mundo
+y que nuestros caminos se encontraron.
+
+A veces la vida parece una colección
+de casualidades pequeñas,
+pero algunas de ellas terminan
+convirtiéndose en algo enorme.
+
+Para mí, conocerte ha sido
+una de esas coincidencias especiales.
+
+Me encanta descubrir nuevas cosas de ti,
+conocer tus gustos,
+escuchar tus historias
+y aprender qué te hace feliz.
+
+Quiero seguir sorprendiéndome contigo,
+porque cada persona tiene un universo
+de pensamientos y sentimientos
+que merece ser conocido con paciencia.
+
+Y yo todavía quiero descubrir
+muchísimas cosas de tu universo.
+
+Gracias por dejarme acercarme
+y por compartir conmigo
+un pedacito de tu vida. ❤️
+
+Me parece increíble que una persona pueda convertirse poco a poco en parte de tantas cosas: una canción que escuchas, un lugar que visitas, una fecha que recuerdas o una frase que te hace sonreír. Así me pasa contigo. Hay detalles cotidianos que ahora me recuerdan a ti y me hacen pensar en lo bonito que es conocerte. Quiero seguir descubriendo tus gustos, tus historias de infancia, tus planes y hasta esas pequeñas manías que te hacen única. No quiero creer que ya lo sé todo de ti; quiero mantener siempre la curiosidad de seguir conociéndote.
+
+Aun cuando no estemos juntos, amor, hay muchas pequeñas cosas que me recuerdan a ti. Una canción, una fecha, una frase o cualquier detalle puede hacer que aparezcas en mi mente y que sonría sin darme cuenta. Así de presente estás en mi corazón. TE AMO, mi vida, y quisiera que pudieras sentir todo ese cariño en cada abrazo que te debo. Espero que la vida nos regale más tardes, más conversaciones y más momentos para guardar. Mientras tanto, quiero que sepas que pienso en ti con ternura y que deseo verte feliz siempre.`,
+
+`Hoy quiero recordarte
+que eres mucho más que tu apariencia,
+aunque me parezcas increíblemente hermosa.
+
+Eres tus ideas,
+tus sentimientos,
+tus sueños,
+tu manera de enfrentar la vida
+y todos esos detalles
+que te convierten en una persona única.
+
+Me encanta tu belleza,
+pero también me importa tu corazón,
+tu tranquilidad y tu felicidad.
+
+Quiero que siempre tengas espacio
+para crecer, aprender y perseguir
+todo aquello que te haga sentir orgullosa.
+
+Nunca permitas que alguien
+te haga creer que vales menos
+de lo que realmente vales.
+
+Eres una persona maravillosa,
+y mereces que te quieran
+sin hacerte sentir que debes dejar
+de ser tú misma.
+
+No olvides lo especial que eres. ❤️
+
+Si alguna vez te cuesta reconocer tus propias cualidades, quisiera prestarte un poquito de mi mirada para que puedas verlas. Eres mucho más fuerte de lo que piensas, tienes una manera especial de sentir y hay belleza en tu forma de ser que no depende de la opinión de nadie. No permitas que un error te haga olvidar tus aciertos ni que un día difícil te convenza de que no puedes. Descansa, vuelve a intentarlo y date el mismo cariño que tantas veces ofreces a los demás. Mereces hablarte bonito y sentir orgullo por ti.
+
+Me gustaría ser ese abrazo al que puedas volver después de un día largo, esa voz que te recuerde que todo puede mejorar y esa persona con quien puedas compartir tanto tus alegrías como tus preocupaciones. No porque tengas que poder con todo conmigo, sino porque quiero acompañarte de verdad. TE AMO, amor hermoso. Me importas en tus días buenos y también en los complicados. Quiero celebrar tus victorias, darte ánimo en los tropiezos y recordarte que eres capaz. Gracias por existir y por hacer que mi corazón tenga tantas palabras bonitas guardadas para ti.`,
+
+`La Navidad tiene luces,
+árboles decorados y canciones,
+pero para mí también tiene
+un significado mucho más bonito:
+compartir.
+
+Compartir una sonrisa,
+una conversación,
+un abrazo
+o simplemente un momento
+con alguien que queremos.
+
+Y cuando pienso en compartir
+algo especial durante estas fechas,
+inevitablemente pienso en ti.
+
+Me gustaría que cada diciembre
+nos encuentre con nuevos recuerdos,
+más historias que contar
+y muchas razones para agradecer.
+
+No sé cómo serán todas las Navidades futuras,
+pero me encantaría que algunas
+tuvieran tu sonrisa como parte
+de sus momentos más bonitos.
+
+Hoy quiero regalarte mi cariño,
+mis mejores deseos
+y un montón de palabras bonitas.
+
+Feliz Navidad adelantada, mi amor. ❤️
+
+Me encantaría que estas fechas te trajeran momentos de paz, comidas ricas, risas sinceras y abrazos de las personas que quieres. Que puedas descansar de las preocupaciones y disfrutar de las pequeñas tradiciones que hacen especial diciembre. Y si alguna cosa no sale exactamente como la imaginabas, ojalá encuentres una razón sencilla para sonreír de todos modos. Para mí, la Navidad no se mide por la cantidad de adornos ni por los regalos que recibimos, sino por el cariño que compartimos. Por eso quise preparar este detalle: para que sientas un poquito de todo el amor que quiero darte.
+
+Amor mío, cada día encuentro una razón diferente para agradecer que estés en mi vida. A veces es tu sonrisa, otras veces una conversación, y otras simplemente saber que estás bien. Quiero seguir cuidando lo que sentimos con detalles pequeños y sinceros. TE AMO muchísimo, mi niña preciosa. Quiero que nunca te falte la certeza de que eres importante, de que tus emociones cuentan y de que tus sueños merecen apoyo. Si pudiera escribirte una carta nueva cada día, en todas encontrarías lo mismo: que me encantas, que te admiro y que mi corazón te elige con cariño.`,
+
+`Este día es diferente,
+porque quiero dedicarlo
+a todas esas pequeñas cosas
+que hacen que nuestra historia
+sea especial para mí.
+
+A las conversaciones,
+a los momentos de risa,
+a las palabras bonitas
+y a cada ocasión
+en la que hemos podido compartir
+un pedacito de nuestro tiempo.
+
+También quiero agradecerte
+por las cosas que me has enseñado,
+incluso sin darte cuenta.
+
+Querer a alguien implica aprender,
+tener paciencia y reconocer
+que los dos somos personas
+con sentimientos y maneras distintas
+de ver el mundo.
+
+Quiero seguir aprendiendo contigo,
+mejorando y construyendo recuerdos.
+
+Porque no se trata de tener
+una historia perfecta,
+sino de cuidar la historia
+que estamos escribiendo. ❤️
+
+También quiero agradecer las oportunidades de aprender a tu lado. Cada conversación nos permite descubrir cómo piensa el otro, qué cosas le importan y qué necesita para sentirse querido. Me gustaría que nunca perdiéramos las ganas de preguntarnos cómo estamos de verdad, de hablar con honestidad y de cuidar nuestras palabras. No siempre vamos a tener la misma opinión, pero podemos tratarnos con respeto incluso cuando pensemos distinto. Lo que deseo es que podamos sentirnos seguros para ser nosotros mismos y que cada experiencia nos ayude a construir una relación más consciente, bonita y sincera.
+
+Ojalá pudiera guardar tu risa en una cajita para escucharla cuando te extraño, aunque sé que ningún recuerdo se compara con tenerte enfrente. Me encanta la alegría que me provocas y la paz que siento cuando compartimos un momento bonito. TE AMO, mi vida. Quiero seguir descubriendo el mundo contigo, desde las cosas grandes hasta las más sencillas. Deseo que siempre tengas libertad para ser tú, confianza para contarme lo que sientes y la seguridad de que voy a escucharte con cariño. Eres una persona maravillosa y mereces que te lo recuerden todos los días.`,
+
+`Hoy quiero que abras esta ventana
+y encuentres algo diferente.
+
+Aquí guardé algunos recuerdos,
+pequeños instantes que merecen
+un lugar especial en nuestra historia.
+
+Cada fotografía representa un momento,
+una sonrisa, una mirada
+o una parte de todo aquello
+que hemos compartido.
+
+Tal vez cuando las mires
+recuerdes exactamente qué ocurrió,
+qué estábamos haciendo
+o qué sentíamos en ese instante.
+
+Y si alguna fotografía parece sencilla,
+recuerda que para mí
+los momentos contigo tienen valor
+precisamente por ser nuestros.
+
+Quiero que sigamos llenando
+nuestra historia de imágenes,
+de abrazos, de aventuras
+y de recuerdos que algún día
+podamos mirar con una sonrisa.
+
+Estas fotos son solamente una pequeña muestra
+de lo bonito que es tenerte en mi vida.
+
+Mi recuerdo favorito todavía está por venir:
+todos los momentos que nos faltan por vivir.
+
+Te quiero muchísimo. ❤️
+
+Cuando vuelvas a mirar estas fotografías, quiero que recuerdes que detrás de cada imagen hay un instante que merece ser querido. Quizá no sean fotografías perfectas, quizá alguna esté borrosa o nos haya tomado por sorpresa, pero justamente eso las hace especiales: guardan momentos reales. Me gustaría que algún día tengamos tantas fotos que no sepamos cuál elegir, tantas historias que nos cueste decidir cuál contar primero y tantos recuerdos que una sola galería no alcance para reunirlos. Gracias por cada instante que se ha convertido en parte de nuestra historia. Ojalá todavía nos esperen muchísimas fotografías más, tomadas en lugares nuevos y en días que aún no imaginamos.
+
+Mi niña bonita, si alguna vez te preguntas cuánto te amo, imagina todas las veces que he sonreído al pensar en ti y multiplícalas por cada abrazo que quisiera darte. Aun así, me faltarían palabras. Quiero que esta Navidad y todos los días que vengan estén llenos de esperanza para ti. Que logres tus metas, que nunca pierdas esa esencia tan tuya y que la vida te sorprenda con cosas hermosas. Yo quiero estar cerca para aplaudir tus logros y darte cariño en el camino. TE AMO, amor, más de lo que cabe en estas líneas.`,
+
+`A veces no hacen falta grandes discursos
+para expresar lo que sentimos.
+
+Basta una mirada,
+una palabra sincera,
+un abrazo inesperado
+o un mensaje que llega
+justo cuando más lo necesitamos.
+
+Quiero aprender a demostrarte
+mi cariño en esos pequeños detalles.
+
+Quiero preguntarte cómo estuvo tu día
+y escuchar realmente tu respuesta.
+
+Quiero celebrar tus alegrías
+y acompañarte cuando algo te preocupe.
+
+Quiero recordar las cosas
+que son importantes para ti,
+porque tus sueños y sentimientos
+también merecen un espacio.
+
+No quiero que el cariño
+sea solamente una palabra bonita.
+Quiero que se note en mis acciones,
+en mi paciencia y en mi respeto.
+
+Que nunca te falten razones
+para sentirte querida. ❤️
+
+A veces los detalles más sencillos dicen muchísimo: preguntar si llegaste bien, recordar algo que te gusta, escuchar con atención o apartar un momento para estar presentes. Quiero que mi cariño se note también en esas acciones pequeñas, no solamente en los mensajes largos o en las fechas especiales. Me gustaría conocer qué cosas te hacen sentir acompañada y cuáles te hacen sentir incómoda, para aprender a cuidar mejor de ti sin dejar de respetar tu espacio. No quiero dar por hecho que ya sé cómo demostrar amor; quiero seguir preguntándote, escuchándote y mejorando contigo.
+
+Quiero que sepas que no tienes que tener un día perfecto para que yo quiera escucharte, ni estar siempre feliz para que quiera abrazarte. Puedes contarme cómo te sientes, hablarme de tus sueños o simplemente compartir un ratito de silencio. Me importas completa, amor, con todas tus emociones y tus días diferentes. TE AMO y deseo que lo notes en mi forma de tratarte. Gracias por ser parte de mi vida y por regalarme momentos que guardo con muchísimo cariño. Ojalá pueda hacerte sentir tan especial como lo eres para mí.`,
+
+`Si pudiera escribir una carta
+con cada pensamiento que tengo sobre ti,
+probablemente terminaría llenando
+muchísimas páginas.
+
+Escribiría sobre tus ojos,
+sobre tu sonrisa
+y sobre esa forma tan especial
+que tienes de hacerme sentir.
+
+Escribiría sobre los momentos
+en los que te extraño,
+sobre las ganas de verte
+y sobre lo bonito que es
+saber que formas parte de mi vida.
+
+También escribiría sobre tus sueños,
+sobre todo lo que deseo
+que consigas y sobre lo orgulloso
+que quiero estar de cada paso tuyo.
+
+Pero incluso después de tantas páginas,
+seguramente quedaría algo sin explicar.
+
+Porque hay sentimientos
+que no caben completamente en palabras.
+
+Así que por ahora te digo esto:
+te quiero, te admiro
+y me alegra muchísimo tenerte. ❤️
+
+Tal vez nunca termine de escribir todo lo que pienso de ti, porque cada día aparecen nuevas razones para admirarte. Podría hablar de tu mirada, de tu forma de reír, de tus ideas y de la manera en que conviertes una conversación sencilla en algo que quiero recordar. También escribiría sobre las cosas que deseo para ti: salud, tranquilidad, oportunidades, amistades sinceras y muchos motivos para sentirte orgullosa. Quiero que tengas una vida llena de experiencias que te hagan crecer y que nunca sientas que debes abandonar tus sueños para hacer feliz a alguien. Me encanta imaginarte cumpliendo todo aquello que te propones.
+
+Si el cariño pudiera medirse en estrellas, amor, el cielo se quedaría pequeño. Si pudiera medirse en abrazos, tendría que abrazarte durante muchísimas horas. Y si pudiera medirse en palabras, todavía me faltaría decirte TE AMO una y otra vez. Eres una personita que me inspira ternura y me hace querer ser mejor. Quiero seguir aprendiendo a amarte bonito, con respeto, confianza y paciencia. Que nunca te falten motivos para sonreír, que tus sueños encuentren camino y que siempre recuerdes lo muchísimo que vales, mi niña preciosa.`,
+
+`La noche de Navidad es especial
+porque todo parece llenarse de magia.
+
+Las luces brillan,
+las casas se llenan de alegría
+y los corazones recuerdan
+lo importante que es compartir.
+
+Y entre tantas luces,
+mi pensamiento vuelve a ti.
+
+Me gustaría que esta noche
+te sintieras feliz,
+tranquila y rodeada de cariño.
+
+Que cada deseo que guardes
+encuentre su camino,
+que cada esfuerzo tenga recompensa
+y que nunca pierdas la ilusión
+por las cosas que te emocionan.
+
+Si pudiera estar contigo ahora,
+te daría un abrazo muy fuerte
+y te recordaría cuánto te quiero.
+
+Gracias por ser parte
+de una Navidad que para mí
+ya tiene un significado especial.
+
+Feliz Navidad, mi niña hermosa. ❤️🎄
+
+Ojalá esta noche puedas mirar las luces y sentir que también hay muchas cosas brillantes esperándote. Que el próximo año te acerque a tus metas, te regale aprendizajes y te sorprenda con momentos que todavía no imaginas. Si pudiera estar a tu lado, me gustaría compartir contigo una conversación tranquila, un abrazo largo y una sonrisa que no necesitara explicación. Pero incluso desde donde esté, quiero que sepas que te deseo una Navidad llena de cariño. Gracias por darle a estas fechas un motivo adicional para emocionarme. Mi deseo es que la felicidad te encuentre muchas veces, en formas grandes y pequeñas.
+
+Me haces ilusión, amor, no solamente por los momentos especiales, sino también por imaginar todos los días comunes que todavía podríamos compartir. Un mensaje de buenos días, una charla antes de dormir, una caminata o una tarde sin planes pueden convertirse en recuerdos preciosos si estoy contigo. TE AMO, mi vida, y quiero cuidar cada oportunidad de estar cerca de ti. Me encanta que seas parte de mis pensamientos y deseo que también sientas lo importante que eres para mí. Gracias por cada instante que me has regalado; los llevo guardados con mucho amor.`,
+
+`Quiero que sepas que mi cariño
+no depende de que todos los días
+sean perfectos.
+
+Habrá momentos en los que
+no pensemos exactamente igual,
+días en los que estemos cansados
+y situaciones que necesiten
+una conversación tranquila.
+
+Pero creo que lo bonito
+es tener la disposición
+de escucharnos y comprendernos.
+
+Quiero cuidar lo que compartimos,
+respetar lo que sientes
+y aprender a expresar mejor
+lo que pasa por mi corazón.
+
+No quiero que tengas que adivinar
+si eres importante para mí.
+
+Quiero demostrarlo con acciones,
+con atención y con pequeños detalles.
+
+Porque mereces sentirte valorada,
+escuchada y respetada.
+
+Y yo deseo seguir construyendo
+una historia en la que ambos
+podamos sentirnos queridos. ❤️
+
+Quiero que nuestro cariño tenga espacio para crecer sin presiones y sin tener que fingir que nunca nos equivocamos. Si algo nos incomoda, deseo que podamos decirlo con respeto; si uno necesita apoyo, que el otro pueda escuchar; y si llega un malentendido, que tengamos la paciencia de aclararlo. Para mí, quererte no significa ganar discusiones ni tener siempre la razón. Significa recordar que estamos del mismo lado y que los sentimientos de ambos merecen atención. Quiero seguir construyendo confianza con hechos, cumplir lo que digo y demostrarte con constancia que valoro lo que compartimos.
+
+Quisiera recordarte que eres hermosa incluso cuando no te sientes así, que eres fuerte incluso cuando dudas y que tienes un corazón que merece recibir muchísima ternura. Yo admiro muchas cosas de ti, amor, y quiero seguir descubriéndolas. TE AMO por tu esencia, por tu manera de ser y por todo aquello que te hace única. Si un día necesitas que alguien te recuerde lo maravillosa que eres, aquí estarán mis palabras y mis ganas de darte un abrazo. Nunca dejes de creer en ti, mi niña; tienes un mundo de cosas bonitas por delante.`,
+
+`Si pudiera pintar un paisaje
+con todo lo que siento por ti,
+utilizaría los colores más bonitos.
+
+Pondría un cielo lleno de estrellas,
+una luna enorme y brillante,
+un jardín lleno de flores
+y un camino que pareciera
+no tener final.
+
+En medio de ese paisaje
+estarías tú, sonriendo,
+con esos ojitos tan hermosos
+que tanto me gustan.
+
+Y a un lado estaría yo,
+agradeciendo poder contemplar
+un momento tan bonito.
+
+Tal vez no soy el mejor artista,
+pero hay algo que tengo muy claro:
+cuando pienso en ti,
+mi imaginación encuentra
+sus colores más felices.
+
+Gracias por inspirarme
+a escribir cosas tan bonitas.
+
+Ojalá algún día podamos
+crear juntos muchísimos paisajes
+y recuerdos inolvidables. ❤️
+
+En ese paisaje también dibujaría un camino lleno de pequeñas aventuras: una tarde caminando sin prisa, una salida improvisada, una celebración por alguno de tus logros y una noche mirando el cielo. Pondría flores para representar la ternura, estrellas para los sueños y una luz cálida para la tranquilidad que deseo que encuentres. No sé qué lugares conoceremos ni qué experiencias nos esperan, pero me emociona pensar que todavía hay mucho por descubrir. Mientras tanto, quiero disfrutar el presente, cuidar cada oportunidad de verte sonreír y no olvidar que los momentos más valiosos muchas veces son los que suceden sin planearlos.
+
+Mi amor, prometo seguir encontrando maneras de hacerte sonreír: con una palabra bonita, una sorpresa sencilla, una carta o un abrazo que dure un poquito más. No quiero que el cariño sea solamente algo que digo; quiero que puedas sentirlo en mi respeto, mi atención y mi manera de acompañarte. TE AMO muchísimo. Me hace feliz imaginar nuevas experiencias contigo y seguir aprendiendo de ti. Gracias por compartir tus días conmigo, por cada risa y por cada recuerdo. Eres un regalo precioso en mi vida y deseo que siempre te sientas querida.`,
+
+`Quedan pocos días para terminar
+este pequeño calendario navideño,
+pero nunca se terminarán
+las razones que encuentro
+para dedicarte palabras bonitas.
+
+Quiero que recuerdes
+que no necesitas hacer nada extraordinario
+para merecer cariño.
+
+No necesitas tener un día perfecto,
+ni estar siempre sonriente,
+ni cumplir todas tus metas
+para ser una persona valiosa.
+
+Eres importante simplemente por ser tú.
+
+Me gustaría que pudieras reconocer
+todas las cosas maravillosas
+que hay dentro de ti.
+
+Que te mires con paciencia,
+que te hables con cariño
+y que nunca olvides
+que mereces cosas bonitas.
+
+Ojalá estas palabras
+puedan acompañarte en algún momento
+en el que necesites recordar
+lo mucho que vales.
+
+Te quiero con todo mi corazón. ❤️
+
+Cuando lleguen los últimos días de diciembre, quiero que puedas mirar este calendario y sentir que recibiste algo hecho con dedicación. Cada poema fue una manera de acercarme a ti y de dejar por escrito un sentimiento que a veces se queda corto cuando intento explicarlo. No preparé estas palabras porque exista una fecha obligatoria para quererte; las preparé porque me gusta recordarte que eres importante. Ojalá cada lectura te haya regalado una sonrisa y te haya hecho sentir acompañada. Y si algún día vuelves a abrir esta página, recuerda que detrás de cada línea hay alguien que pensó en ti con muchísimo cariño.
+
+Cuando leas esto, imagina que te miro con una sonrisa y te digo: gracias por ser tú, amor. Gracias por tus detalles, por tus palabras y por los momentos en los que hemos podido compartir un poquito de nuestras vidas. Quiero que sepas que te amo con sinceridad y que deseo verte feliz, tranquila y cumpliendo todo lo que te propongas. No sé cuántas Navidades nos esperan, pero sí sé que hoy deseo llenar esta de cariño para ti. Mi niña preciosa, recibe un abrazo enorme, muchos besitos y todo el amor que puedo enviarte desde aquí.`,
+
+`Llegamos al último día
+de este pequeño calendario,
+pero no al final de todo lo bonito
+que todavía quiero compartir contigo.
+
+Durante treinta y un días
+fui dejando aquí un pedacito de mi corazón:
+una palabra, un recuerdo,
+un abrazo convertido en versos
+y muchas razones para decirte
+que eres alguien muy especial para mí.
+
+Cada ventana fue una pequeña sorpresa,
+pero todas tenían algo en común:
+las escribí pensando en ti,
+en tu sonrisa, en tu mirada,
+en tu forma tan única de hacer
+que los momentos sencillos
+se queden viviendo en mi memoria.
+
+Quisiera que pudieras verte
+con la ternura con la que yo te miro,
+para que descubrieras la luz que llevas,
+la fuerza que tienes incluso en los días difíciles
+y esa manera tan tuya de alegrar
+los rincones más tranquilos de mi vida.
+
+No tienes que ser perfecta,
+ni tener siempre todas las respuestas,
+ni esconder lo que sientes
+para merecer cariño.
+Me gustas siendo tú:
+con tus sueños, tus ideas,
+tus ocurrencias y tus silencios,
+con cada parte que te hace única.
+
+Si pudiera darte algo más grande
+que cualquier regalo envuelto,
+te daría la certeza de que vales muchísimo,
+la calma de saber que mereces cosas bonitas
+y la confianza para perseguir
+todo aquello que hace brillar tus ojos.
+
+Te daría mañanas llenas de esperanza,
+tardes tranquilas para descansar,
+muchos motivos para reír
+y abrazos que te recuerden
+que no tienes que poder con todo a solas.
+
+Y si la vida me concede más tiempo,
+quiero llenarlo de momentos contigo:
+conversaciones que se alarguen sin prisa,
+canciones que nos traigan recuerdos,
+fotografías un poco espontáneas,
+paseos sin rumbo y risas inesperadas.
+Quiero celebrar tus logros,
+escuchar tus historias,
+acompañarte en tus metas
+y aprender cada día algo nuevo de ti.
+
+No te prometo días siempre perfectos,
+porque sé que la vida también trae
+frío, cansancio y alguna nube inesperada.
+Pero sí deseo ofrecerte un cariño sincero:
+uno que escuche, que respete,
+que cuide tus sueños y tu libertad,
+y que encuentre en la conversación
+la forma de acercarnos cuando algo cueste.
+
+Gracias por cada instante compartido,
+por cada palabra que me has regalado,
+por las sonrisas que guardo conmigo
+y por dejarme conocer un poquito
+del mundo hermoso que llevas dentro.
+Tal vez no siempre encuentre la frase exacta,
+pero mi corazón sabe reconocer
+la fortuna que siente al tenerte en su vida.
+
+Este calendario termina en esta página,
+pero el cariño que puse en cada línea
+no depende de diciembre ni de una fecha.
+Ojalá vuelvas a leerlo alguna vez
+y sientas, aunque sea por un momento,
+todo el amor y la ilusión
+con que pensé en ti al escribirlo.
+
+Mi deseo para ti es que nunca olvides
+lo increíble que eres,
+que la vida te acerque a tus sueños,
+que tengas paz cuando la necesites
+y alegría para compartir cuando llegue.
+Y si me permites caminar a tu lado,
+quiero seguir haciendo recuerdos
+que algún día nos hagan sonreír.
+
+Mi regalo favorito no cabe en una caja:
+es poder decirte cuánto te quiero,
+desearte una Navidad llena de luz
+y agradecer que seas tú,
+con tu corazón, tu esencia y tu manera
+de volver más bonito todo lo que tocas.
+
+Feliz Navidad, mi amor.
+Que el año que viene te encuentre
+con nuevas ilusiones, muchas sonrisas
+y la seguridad de que mereces
+todo lo bueno que está por llegar.
+
+Te amo muchísimo,
+hoy, mañana y en cada día
+que la vida nos permita compartir.
+Gracias por existir,
+por ser tú y por vivir
+en un lugar tan bonito de mi corazón. ❤️🎄`
+
+];;
+
+const calendario = document.getElementById("calendario");
+
+function obtenerDiaDisponible(fecha = new Date()) {
+    const mes = fecha.getMonth();
+
+    if (mes === 11) {
+        return fecha.getDate();
+    }
+
+    return mes === 10 ? 0 : 31;
+}
+
+function actualizarCasillas() {
+    const diaDisponible = obtenerDiaDisponible();
+
+    document.querySelectorAll(".dia").forEach((boton) => {
+        const dia = Number(boton.dataset.dia);
+        const bloqueada = dia > diaDisponible;
+
+        boton.disabled = bloqueada;
+        boton.querySelector(".texto").textContent = bloqueada
+            ? `Disponible el ${dia} de diciembre 🔒`
+            : dia === 24 || dia === 31 ? "Día especial 🎁" : "Abrir sorpresa";
+    });
+}
+
+for (let dia = 1; dia <= 31; dia++) {
+
+    const boton = document.createElement("button");
+
+    boton.className = "dia";
+    boton.dataset.dia = dia;
+
+    if (dia === 24 || dia === 31) {
+        boton.classList.add("especial");
+    }
+
+    boton.innerHTML = `
+        <span class="numero">${dia}</span>
+        <span class="texto"></span>
+        <span class="corazon">❤️</span>
+    `;
+
+    boton.addEventListener("click", () => abrirVentana(dia));
+
+    calendario.appendChild(boton);
+}
+
+actualizarCasillas();
+setInterval(actualizarCasillas, 60000);
+
+function abrirVentana(dia) {
+    if (dia > obtenerDiaDisponible()) {
+        actualizarCasillas();
+        return;
+    }
+
+    const modal = document.getElementById("modal");
+    const titulo = document.getElementById("titulo");
+    const mensaje = document.getElementById("mensaje");
+    const fotos = document.getElementById("fotos");
+
+    titulo.innerHTML = `❤️ Día ${dia} de diciembre ❤️`;
+
+    mensaje.textContent = poemas[dia - 1];
+
+    fotos.innerHTML = "";
+
+    if (dia === 24) {
+
+        fotos.innerHTML = `
+            <div class="galeria">
+                <img src="imagenes/foton2.jpeg" alt="Un recuerdo especial para nuestra Navidad">
+                <img src="imagenes/foton1.jpeg" alt="Otro recuerdo especial para nuestra Navidad">
+            </div>
+        `;
+    }
+
+    modal.style.display = "flex";
+}
+
+function cerrarVentana() {
+    document.getElementById("modal").style.display = "none";
+}
+
+document.getElementById("modal").addEventListener("click", function(e) {
+    if (e.target === this) {
+        cerrarVentana();
+    }
+});
+
+// CERRAR CON ESCAPE
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+        cerrarVentana();
+    }
+});
+
+// NIEVE ANIMADA
+
+function crearNieve() {
+
+    const nieve = document.createElement("div");
+
+    nieve.className = "nieve";
+    nieve.innerHTML = Math.random() > 0.5 ? "❄" : "❅";
+
+    nieve.style.left = Math.random() * 100 + "vw";
+    nieve.style.fontSize = (10 + Math.random() * 20) + "px";
+    nieve.style.opacity = Math.random() * 0.8 + 0.2;
+    nieve.style.animationDuration = (5 + Math.random() * 7) + "s";
+
+    document.body.appendChild(nieve);
+
+    setTimeout(() => {
+        nieve.remove();
+    }, 12000);
+}
+
+setInterval(crearNieve, 250);
+
+</script>
+
+</body>
+</html>
